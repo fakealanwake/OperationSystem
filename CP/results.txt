@@ -1,0 +1,16 @@
+batch pow2 req=24 count=100000 inner=40 alloc_ms=15.650 free_ms=11.375 alloc_ns=3.9 free_ns=2.8
+batch buddy req=24 count=100000 inner=40 alloc_ms=23.373 free_ms=38.648 alloc_ns=5.8 free_ns=9.7
+batch pow2 req=100 count=40000 inner=40 alloc_ms=13.805 free_ms=6.758 alloc_ns=8.6 free_ns=4.2
+batch buddy req=100 count=40000 inner=40 alloc_ms=9.631 free_ms=15.642 alloc_ns=6.0 free_ns=9.8
+batch pow2 req=1000 count=5000 inner=80 alloc_ms=3.314 free_ms=2.278 alloc_ns=8.3 free_ns=5.7
+batch buddy req=1000 count=5000 inner=80 alloc_ms=2.737 free_ms=3.758 alloc_ns=6.8 free_ns=9.4
+pingpong pow2 req=24 count=1000000 ms=8.133 ns=8.1
+pingpong buddy req=24 count=1000000 ms=107.420 ns=107.4
+churn pow2 req=64 live=20000 ops=1000000 ms=8.986 ns=9.0
+churn buddy req=64 live=20000 ops=1000000 ms=12.966 ns=13.0
+fill pow2 blocks=8192 requested=819200 reserved=1048576 pool=1048576 pool_factor=0.7812 inner_factor=0.7812 tail=0 free_lists=0 failed=1
+fill buddy blocks=8192 requested=819200 reserved=1048576 pool=1048576 pool_factor=0.7812 inner_factor=0.7812 tail=0 free_lists=0 failed=1
+fill pow2 blocks=3798 requested=835630 reserved=1048160 pool=1048576 pool_factor=0.7969 inner_factor=0.7972 tail=416 free_lists=0 failed=1
+fill buddy blocks=3798 requested=835630 reserved=1048160 pool=1048576 pool_factor=0.7969 inner_factor=0.7972 tail=0 free_lists=416 failed=1
+fill pow2 blocks=4480 requested=793465 reserved=1048480 pool=1048576 pool_factor=0.7567 inner_factor=0.7568 tail=96 free_lists=0 failed=1
+fill buddy blocks=4480 requested=793465 reserved=1048480 pool=1048576 pool_factor=0.7567 inner_factor=0.7568 tail=0 free_lists=96 failed=1
