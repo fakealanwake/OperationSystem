@@ -3,8 +3,6 @@
 
 #include <stddef.h>
 
-/* Два алгоритма одного интерфейса. free из libc называется иначе,
-   поэтому освобождение здесь — freeBlock. */
 #define ALLOCATOR_POW2  1
 #define ALLOCATOR_BUDDY 2
 
@@ -23,8 +21,6 @@ typedef struct AllocatorStats {
     size_t merges;
 } AllocatorStats;
 
-/* realMemory — страницы, которые заранее получил вызывающий (mmap).
-   Аллокатор сам эту память у ядра не забирает и не отдаёт. */
 Allocator *createMemoryAllocator(void *realMemory, size_t memory_size, int kind);
 
 void *alloc(Allocator *allocator, size_t block_size);

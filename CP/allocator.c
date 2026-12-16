@@ -22,8 +22,6 @@ Allocator *allocator_new(void *realMemory, size_t memory_size, int kind, const c
     max_order = floor_log2(memory_size);
     if (max_order < MIN_ORDER || max_order > MAX_ORDER)
         return NULL;
-    /* Оба алгоритма получают наибольший префикс степени двойки.
-       Иначе у двойников и у блоков 2^n был бы разный размер пула. */
     managed = order_bytes(max_order);
     slots = managed / MIN_BLOCK;
 

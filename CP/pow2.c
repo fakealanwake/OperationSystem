@@ -1,8 +1,5 @@
 #include "alloc_internal.h"
 
-/* Блоки размера 2^k. Свободные блоки лежат в своём списке и не склеиваются.
-   Если списка нужного размера нет, кусок отрезается от хвоста пула. */
-
 static void *pow2_alloc(Allocator *a, size_t block_size)
 {
     unsigned k;

@@ -60,8 +60,6 @@ static uint32_t rnd(void)
     return x;
 }
 
-/* Серия: выделить count блоков одного размера, потом все освободить.
-   В замер не входят печать и создание пула. Страницы уже тронуты memset. */
 static void bench_batch(FILE *out, int kind, size_t pool, size_t req, size_t count, int inner, int reps)
 {
     double alloc_ms[8], free_ms[8];
@@ -99,8 +97,6 @@ static void bench_batch(FILE *out, int kind, size_t pool, size_t req, size_t cou
         median(alloc_ms, reps) * 1e6 / ops, median(free_ms, reps) * 1e6 / ops);
 }
 
-/* Пустой пул: выделить один блок и сразу отдать. У двойников это полный
-   разрез и полное склеивание. */
 static void bench_pingpong(FILE *out, int kind, size_t pool, size_t req, size_t count, int reps)
 {
     double ms[8];
@@ -124,8 +120,6 @@ static void bench_pingpong(FILE *out, int kind, size_t pool, size_t req, size_t 
         name, req, count, median(ms, reps), median(ms, reps) * 1e6 / (double)count);
 }
 
-/* Половина пула занята одинаковыми блоками, дальше случайный free+alloc.
-   Близнец обычно занят, поэтому склейки почти нет. */
 static void bench_churn(FILE *out, int kind, size_t pool, size_t req, size_t live, size_t ops, int reps)
 {
     double ms[8];
@@ -157,9 +151,6 @@ static void bench_churn(FILE *out, int kind, size_t pool, size_t req, size_t liv
         name, req, live, ops, median(ms, reps), median(ms, reps) * 1e6 / (double)ops);
 }
 
-/* Запросы без освобождения, пока кто-нибудь не откажет.
-   Фактор пула = сумма запросов / размер пула.
-   Внутренний фактор = сумма запросов / сумма выданных блоков 2^k. */
 static void fill_until_fail(FILE *out, int kind, size_t pool, const size_t *sizes, size_t nsizes)
 {
     void *mem = pool_get(pool);
@@ -190,7 +181,6 @@ static void fill_until_fail(FILE *out, int kind, size_t pool, const size_t *size
     munmap(mem, pool);
 }
 
-/* Случайные размеры. Одинаковая последовательность для обоих. */
 static void fill_random(FILE *out, int kind, size_t pool, uint32_t seed)
 {
     size_t seq[4096];

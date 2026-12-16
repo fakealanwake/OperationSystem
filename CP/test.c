@@ -47,7 +47,6 @@ static void close_pair(size_t n, void *mem_b, void *mem_p, Allocator *buddy, All
     munmap(mem_p, n);
 }
 
-/* Одинаковые блоки по 16 байт в оба аллокатора. Возвращает, сколько пар легло. */
 static size_t fill16(Allocator *buddy, Allocator *pow2, void **bptr, void **pptr, size_t max)
 {
     size_t n = 0;

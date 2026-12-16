@@ -5,7 +5,6 @@
 
 #include <stdint.h>
 
-/* В свободном блоке лежат две ссылки списка, поэтому блок не меньше 16 байт. */
 #define MIN_BLOCK 16u
 #define MIN_ORDER 4u
 #define MAX_ORDER 31u
@@ -125,7 +124,6 @@ static inline void *list_pop(Allocator *a, unsigned order)
     return node;
 }
 
-/* 0 — запрос пустой или больше пула. Иначе k — порядок блока 2^k. */
 static inline int request_order(Allocator *a, size_t block_size, unsigned *k)
 {
     if (!block_size || (*k = order_for_request(block_size)) > a->max_order) {
